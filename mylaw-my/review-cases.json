@@ -1,16 +1,10 @@
 {
   "positive": [
     {
-      "description": "Identify a law",
-      "prompt": "Which law does Akta Kerja 1955 refer to in Malaysia? Show its title and link.",
-      "tools_triggered": "resolve_law",
-      "expected_behavior": "Return an exact local match or ask which candidate is intended. Never select the first ambiguous result."
-    },
-    {
       "description": "Check a law in context",
-      "prompt": "Check the outline and status of Akta Kerja 1955 in Malaysia. Read the first available section and link to it.",
+      "prompt": "Identify Akta Kerja 1955 in Malaysia. Check its outline and status, then read the first available section and link to it.",
       "tools_triggered": "resolve_law, get_law_context, get_section",
-      "expected_behavior": "Confirm the work, explain missing or unverified records and read the section before quoting. Preserve translation notices."
+      "expected_behavior": "Resolve the title, clarify ambiguous results, explain missing records and read the section before quoting. Preserve translation notices."
     },
     {
       "description": "Research provisions",

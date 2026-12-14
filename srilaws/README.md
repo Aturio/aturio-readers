@@ -1,4 +1,4 @@
-# srilaws plugin · 0.1.4
+# srilaws plugin · 0.1.5
 
 Research Sri Lanka law with provisions and source links. Bundled skills:
 `research-sri-lanka-law`, `verify-sri-lanka-citation`, `check-sri-lanka-law-changes`.
@@ -21,7 +21,7 @@ server's tools available; it does not install the skill files in this archive.
 
 ## ChatGPT plugin package
 
-The `*-chatgpt-0.1.4.zip` is a portable Agent Plugins package with root
+The `*-chatgpt-0.1.5.zip` is a portable Agent Plugins package with root
 `plugin.json`, `mcp.json`, skills and the site's existing brand icon. It is for
 supported local plugin tooling and OpenAI's plugin submission flow. For public
 distribution, create a remote MCP submission with this endpoint and include the
@@ -38,11 +38,11 @@ workspaces may require an owner to add it first.
 
 ## Claude plugin and Claude Code
 
-Use `*-claude-0.1.4.zip` with Claude's custom plugin upload where available.
+Use `*-claude-0.1.5.zip` with Claude's custom plugin upload where available.
 For Claude Code, extract the archive and load the directory:
 
 ```sh
-unzip srilaws-claude-0.1.4.zip -d srilaws
+unzip srilaws-claude-0.1.5.zip -d srilaws
 claude --plugin-dir ./srilaws
 ```
 

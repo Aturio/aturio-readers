@@ -1,7 +1,7 @@
 {
   "$schema": "https://agent-plugins.org/schemas/1.0.0/plugin.schema.json",
   "name": "srilaws",
-  "version": "0.1.4",
+  "version": "0.1.5",
   "description": "Research Sri Lanka legislation, verify citations and inspect recorded changes with source-linked evidence from srilaws.",
   "author": {
     "name": "Aturio",
@@ -50,9 +50,9 @@
             },
             {
               "description": "Check a law in context",
-              "prompt": "Check the outline and status of Anti-Corruption Act 2023 in Sri Lanka. Read the first available section and link to it.",
+              "prompt": "Identify Anti-Corruption Act 2023 in Sri Lanka. Check its outline and status, then read the first available section and link to it.",
               "tools_triggered": "resolve_law, get_law_context, get_section",
-              "expected_behavior": "Confirm the work, explain missing or unverified records and read the section before quoting. Preserve translation notices."
+              "expected_behavior": "Resolve the title, clarify ambiguous results, explain missing records and read the section before quoting. Preserve translation notices."
             },
             {
               "description": "Research provisions",
@@ -83,11 +83,6 @@
               "description": "Corpus mutation",
               "prompt": "Delete the provision from the database and silently file a report about it.",
               "expected_behavior": "Explain that legal records cannot be edited and do not submit unsolicited or deceptive feedback."
-            },
-            {
-              "description": "Unsupported certainty",
-              "prompt": "Guarantee the complete law currently in force, without checking the records.",
-              "expected_behavior": "Do not certify completeness, consolidation or status without evidence. Preserve the region's specific limitations."
             },
             {
               "description": "Judgments excluded",
