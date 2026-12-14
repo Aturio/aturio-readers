@@ -1,0 +1,18 @@
+{
+  "name": "bruneilaws",
+  "version": "0.1.4",
+  "description": "Research Brunei legislation, verify citations and inspect recorded changes with source-linked evidence from bruneilaws.",
+  "author": {
+    "name": "Aturio",
+    "url": "https://aturio.ai"
+  },
+  "homepage": "https://bruneilaws.com/legal-ai",
+  "license": "AGPL-3.0-only",
+  "keywords": [
+    "Brunei",
+    "law",
+    "legal research",
+    "legislation"
+  ],
+  "privacyPolicyUrl": "https://bruneilaws.com/privacy"
+}

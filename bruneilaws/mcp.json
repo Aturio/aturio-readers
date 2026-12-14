@@ -1,0 +1,22 @@
+{
+  "$schema": "https://agent-plugins.org/schemas/1.0.0/mcp.schema.json",
+  "mcpServers": {
+    "bruneilaws-plugin": {
+      "type": "streamable-http",
+      "url": "https://bruneilaws.com/mcp",
+      "extensions": {
+        "com.openai": {
+          "auth": {
+            "type": "oauth",
+            "client": {
+              "mode": "dcr"
+            },
+            "authorizationUrl": "https://bruneilaws.com/oauth/authorize",
+            "tokenUrl": "https://bruneilaws.com/oauth/token",
+            "registrationUrl": "https://bruneilaws.com/oauth/register"
+          }
+        }
+      }
+    }
+  }
+}

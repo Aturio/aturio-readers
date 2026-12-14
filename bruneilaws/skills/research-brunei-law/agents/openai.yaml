@@ -1,0 +1,18 @@
+{
+  "interface": {
+    "display_name": "Research brunei law",
+    "short_description": "Read legal sources and explain evidence limits",
+    "default_prompt": "Use $research-brunei-law for my Brunei legal question, with source links."
+  },
+  "dependencies": {
+    "tools": [
+      {
+        "type": "mcp",
+        "value": "bruneilaws-plugin",
+        "description": "bruneilaws legal research tools",
+        "transport": "streamable_http",
+        "url": "https://bruneilaws.com/mcp"
+      }
+    ]
+  }
+}

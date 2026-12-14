@@ -1,0 +1,8 @@
+{
+  "mcpServers": {
+    "srilaws-plugin": {
+      "type": "http",
+      "url": "https://srilaws.com/mcp"
+    }
+  }
+}

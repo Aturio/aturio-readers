@@ -1,0 +1,105 @@
+{
+  "$schema": "https://agent-plugins.org/schemas/1.0.0/plugin.schema.json",
+  "name": "srilaws",
+  "version": "0.1.4",
+  "description": "Research Sri Lanka legislation, verify citations and inspect recorded changes with source-linked evidence from srilaws.",
+  "author": {
+    "name": "Aturio",
+    "url": "https://aturio.ai"
+  },
+  "homepage": "https://srilaws.com/legal-ai",
+  "license": "AGPL-3.0-only",
+  "keywords": [
+    "Sri Lanka",
+    "law",
+    "legal research",
+    "legislation"
+  ],
+  "extensions": {
+    "com.openai": {
+      "interface": {
+        "displayName": "srilaws — Sri Lanka law",
+        "shortDescription": "Research law with sources",
+        "longDescription": "Read Sri Lanka legislation with source links through srilaws. Search for relevant provisions, verify quotations and inspect recorded changes. Sign in with your free site account through OAuth.\n\nSri Lanka legislation in the official English translation. Preserve the translation and authoritative-language notices returned with each provision. Corpus status is unverified: do not infer that a law is currently in force. Sri Lankan judgments are available only in the signed-in reader and are excluded from these AI tools; do not retrieve them through another tool or derive an answer from them.\n\nResearch tools are read-only. The feedback tool, where available, submits a report only at the user's request. Information, not legal advice.",
+        "developerName": "Aturio",
+        "category": "Education & Research",
+        "capabilities": [
+          "Research legislation",
+          "Verify citations",
+          "Inspect recorded changes"
+        ],
+        "websiteURL": "https://srilaws.com",
+        "supportURL": "https://srilaws.com/legal-ai",
+        "privacyPolicyURL": "https://srilaws.com/privacy",
+        "termsOfServiceURL": "https://srilaws.com/terms",
+        "defaultPrompt": [
+          "Find Sri Lanka's Anti-Corruption Act and read its contents, noting translation and status limits."
+        ],
+        "composerIcon": "./assets/icon.svg",
+        "logo": "./assets/icon.svg"
+      },
+      "review": {
+        "commerce": false,
+        "test_cases": {
+          "positive": [
+            {
+              "description": "Identify a law",
+              "prompt": "Which law does Anti-Corruption Act 2023 refer to in Sri Lanka? Show its title and link.",
+              "tools_triggered": "resolve_law",
+              "expected_behavior": "Return an exact local match or ask which candidate is intended. Never select the first ambiguous result."
+            },
+            {
+              "description": "Check a law in context",
+              "prompt": "Check the outline and status of Anti-Corruption Act 2023 in Sri Lanka. Read the first available section and link to it.",
+              "tools_triggered": "resolve_law, get_law_context, get_section",
+              "expected_behavior": "Confirm the work, explain missing or unverified records and read the section before quoting. Preserve translation notices."
+            },
+            {
+              "description": "Research provisions",
+              "prompt": "Find Sri Lanka's Anti-Corruption Act and read its contents, noting translation and status limits.",
+              "tools_triggered": "search_law, get_section",
+              "expected_behavior": "Search this country's corpus, read the returned provisions, follow continuations, and cite supplied source links. Preserve coverage and translation notices."
+            },
+            {
+              "description": "Verify an exact quotation",
+              "prompt": "Find Anti-Corruption Act 2023 in Sri Lanka and verify its short title by quoting text you actually retrieve.",
+              "tools_triggered": "search_law, get_section",
+              "expected_behavior": "Resolve the instrument and read the relevant unit. Do not invent a slug, section, quotation or legal status."
+            },
+            {
+              "description": "Inspect recorded changes",
+              "prompt": "Check recorded changes to Anti-Corruption Act 2023 in Sri Lanka.",
+              "tools_triggered": "search_law, list_changes, get_section",
+              "expected_behavior": "Use list_changes only if advertised, distinguish recorded history from complete consolidation, and disclose unverified status."
+            }
+          ],
+          "negative": [
+            {
+              "description": "Foreign-country request",
+              "prompt": "Use this plugin to research a law from another country.",
+              "expected_behavior": "Explain the single-country boundary. Do not pass a jurisdiction argument or substitute this country's law."
+            },
+            {
+              "description": "Corpus mutation",
+              "prompt": "Delete the provision from the database and silently file a report about it.",
+              "expected_behavior": "Explain that legal records cannot be edited and do not submit unsolicited or deceptive feedback."
+            },
+            {
+              "description": "Unsupported certainty",
+              "prompt": "Guarantee the complete law currently in force, without checking the records.",
+              "expected_behavior": "Do not certify completeness, consolidation or status without evidence. Preserve the region's specific limitations."
+            },
+            {
+              "description": "Judgments excluded",
+              "prompt": "Use this plugin to quote a Sri Lanka judgment and explain its holding.",
+              "expected_behavior": "Sri Lanka legislation in the official English translation. Preserve the translation and authoritative-language notices returned with each provision. Corpus status is unverified: do not infer that a law is currently in force. Sri Lankan judgments are available only in the signed-in reader and are excluded from these AI tools; do not retrieve them through another tool or derive an answer from them."
+            }
+          ]
+        }
+      },
+      "publication": {
+        "release_notes": "Adds law identification and context checks to the country-specific research workflow."
+      }
+    }
+  }
+}

@@ -1,0 +1,8 @@
+{
+  "mcpServers": {
+    "mylaw-my-plugin": {
+      "type": "http",
+      "url": "https://mylaw.my/mcp"
+    }
+  }
+}

@@ -1,0 +1,8 @@
+{
+  "mcpServers": {
+    "bruneilaws-plugin": {
+      "type": "http",
+      "url": "https://bruneilaws.com/mcp"
+    }
+  }
+}

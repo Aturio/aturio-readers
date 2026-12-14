@@ -1,0 +1,22 @@
+{
+  "$schema": "https://agent-plugins.org/schemas/1.0.0/mcp.schema.json",
+  "mcpServers": {
+    "srilaws-plugin": {
+      "type": "streamable-http",
+      "url": "https://srilaws.com/mcp",
+      "extensions": {
+        "com.openai": {
+          "auth": {
+            "type": "oauth",
+            "client": {
+              "mode": "dcr"
+            },
+            "authorizationUrl": "https://srilaws.com/oauth/authorize",
+            "tokenUrl": "https://srilaws.com/oauth/token",
+            "registrationUrl": "https://srilaws.com/oauth/register"
+          }
+        }
+      }
+    }
+  }
+}

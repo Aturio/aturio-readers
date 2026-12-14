@@ -1,0 +1,29 @@
+{
+  "name": "aturio-readers",
+  "description": "Source-linked legal research from Aturio's country readers.",
+  "owner": {
+    "name": "Aturio"
+  },
+  "plugins": [
+    {
+      "name": "laws-sg",
+      "source": "./laws-sg",
+      "description": "Research Singapore legislation, verify citations and inspect recorded changes with source-linked evidence from laws.sg."
+    },
+    {
+      "name": "mylaw-my",
+      "source": "./mylaw-my",
+      "description": "Research Malaysia legislation, verify citations and inspect recorded changes with source-linked evidence from mylaw.my."
+    },
+    {
+      "name": "bruneilaws",
+      "source": "./bruneilaws",
+      "description": "Research Brunei legislation, verify citations and inspect recorded changes with source-linked evidence from bruneilaws."
+    },
+    {
+      "name": "srilaws",
+      "source": "./srilaws",
+      "description": "Research Sri Lanka legislation, verify citations and inspect recorded changes with source-linked evidence from srilaws."
+    }
+  ]
+}

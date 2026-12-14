@@ -1,0 +1,18 @@
+{
+  "interface": {
+    "display_name": "Check sri lanka law changes",
+    "short_description": "Read legal sources and explain evidence limits",
+    "default_prompt": "Use $check-sri-lanka-law-changes for my Sri Lanka legal question, with source links."
+  },
+  "dependencies": {
+    "tools": [
+      {
+        "type": "mcp",
+        "value": "srilaws-plugin",
+        "description": "srilaws legal research tools",
+        "transport": "streamable_http",
+        "url": "https://srilaws.com/mcp"
+      }
+    ]
+  }
+}
