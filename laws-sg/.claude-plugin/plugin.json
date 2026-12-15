@@ -14,5 +14,10 @@
     "legal research",
     "legislation"
   ],
-  "privacyPolicyUrl": "https://laws.sg/privacy"
+  "privacyPolicyUrl": "https://laws.sg/privacy",
+  "displayName": "laws.sg — Singapore law",
+  "supportUrl": "https://laws.sg/contact",
+  "documentationUrl": "https://laws.sg/legal-ai",
+  "termsOfServiceUrl": "https://laws.sg/terms",
+  "repository": "https://github.com/Aturio/aturio-readers"
 }

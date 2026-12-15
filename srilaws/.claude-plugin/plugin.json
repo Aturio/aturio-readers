@@ -14,5 +14,10 @@
     "legal research",
     "legislation"
   ],
-  "privacyPolicyUrl": "https://srilaws.com/privacy"
+  "privacyPolicyUrl": "https://srilaws.com/privacy",
+  "displayName": "srilaws — Sri Lanka law",
+  "supportUrl": "https://srilaws.com/contact",
+  "documentationUrl": "https://srilaws.com/legal-ai",
+  "termsOfServiceUrl": "https://srilaws.com/terms",
+  "repository": "https://github.com/Aturio/aturio-readers"
 }

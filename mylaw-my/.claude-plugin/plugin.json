@@ -14,5 +14,10 @@
     "legal research",
     "legislation"
   ],
-  "privacyPolicyUrl": "https://mylaw.my/privacy"
+  "privacyPolicyUrl": "https://mylaw.my/privacy",
+  "displayName": "mylaw.my — Malaysia law",
+  "supportUrl": "https://mylaw.my/contact",
+  "documentationUrl": "https://mylaw.my/legal-ai",
+  "termsOfServiceUrl": "https://mylaw.my/terms",
+  "repository": "https://github.com/Aturio/aturio-readers"
 }

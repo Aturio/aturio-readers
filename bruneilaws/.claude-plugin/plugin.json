@@ -14,5 +14,10 @@
     "legal research",
     "legislation"
   ],
-  "privacyPolicyUrl": "https://bruneilaws.com/privacy"
+  "privacyPolicyUrl": "https://bruneilaws.com/privacy",
+  "displayName": "bruneilaws — Brunei law",
+  "supportUrl": "https://bruneilaws.com/contact",
+  "documentationUrl": "https://bruneilaws.com/legal-ai",
+  "termsOfServiceUrl": "https://bruneilaws.com/terms",
+  "repository": "https://github.com/Aturio/aturio-readers"
 }
