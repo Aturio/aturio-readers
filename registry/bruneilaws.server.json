@@ -1,6 +1,6 @@
 {
   "$schema": "https://static.modelcontextprotocol.io/schemas/2025-12-11/server.schema.json",
-  "name": "io.github.aturio/bruneilaws",
+  "name": "io.github.Aturio/bruneilaws",
   "title": "bruneilaws — Brunei law",
   "description": "Find Brunei legislation, check citations and read judgments with sources.",
   "version": "0.1.6",
