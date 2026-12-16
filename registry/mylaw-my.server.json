@@ -1,6 +1,6 @@
 {
   "$schema": "https://static.modelcontextprotocol.io/schemas/2025-12-11/server.schema.json",
-  "name": "io.github.aturio/mylaw-my",
+  "name": "io.github.Aturio/mylaw-my",
   "title": "mylaw.my — Malaysia law",
   "description": "Search Malaysian legislation, resolve citations and read exact sections.",
   "version": "0.1.6",
