@@ -1,6 +1,6 @@
 {
   "$schema": "https://static.modelcontextprotocol.io/schemas/2025-12-11/server.schema.json",
-  "name": "io.github.aturio/laws-sg",
+  "name": "io.github.Aturio/laws-sg",
   "title": "laws.sg — Singapore law",
   "description": "Search Singapore statutes, resolve citations and read exact sections.",
   "version": "0.1.6",
