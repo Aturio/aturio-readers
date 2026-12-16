@@ -1,0 +1,18 @@
+{
+  "$schema": "https://static.modelcontextprotocol.io/schemas/2025-12-11/server.schema.json",
+  "name": "io.github.aturio/srilaws",
+  "title": "SriLaws — Sri Lanka law",
+  "description": "Search Sri Lankan legislation, resolve citations and read exact sections.",
+  "version": "0.1.6",
+  "websiteUrl": "https://srilaws.com",
+  "repository": {
+    "url": "https://github.com/Aturio/aturio-readers",
+    "source": "github"
+  },
+  "remotes": [
+    {
+      "type": "streamable-http",
+      "url": "https://srilaws.com/mcp"
+    }
+  ]
+}
