@@ -1,0 +1,64 @@
+name: Publish to MCP Registry
+
+on:
+  workflow_dispatch:
+
+jobs:
+  publish:
+    runs-on: ubuntu-latest
+    permissions:
+      id-token: write # Required for OIDC authentication
+      contents: read
+    env:
+      MCP_PUBLISHER_VERSION: v1.8.28
+    steps:
+      - name: Checkout code
+        uses: actions/checkout@v5
+
+      - name: Install cosign
+        uses: sigstore/cosign-installer@v3.9.2
+        with:
+          cosign-release: v2.6.0
+
+      - name: Download and verify mcp-publisher
+        shell: bash
+        run: |
+          set -euo pipefail
+          curl -fsSL -o mcp-publisher.tar.gz "https://github.com/modelcontextprotocol/registry/releases/download/${MCP_PUBLISHER_VERSION}/mcp-publisher_linux_amd64.tar.gz"
+          curl -fsSL -o mcp-publisher.tar.gz.sigstore.json "https://github.com/modelcontextprotocol/registry/releases/download/${MCP_PUBLISHER_VERSION}/mcp-publisher_linux_amd64.tar.gz.sigstore.json"
+          cosign verify-blob \
+            --bundle mcp-publisher.tar.gz.sigstore.json \
+            --certificate-identity-regexp 'https://github\.com/modelcontextprotocol/registry/\.github/workflows/release\.yml@refs/tags/v.*' \
+            --certificate-oidc-issuer 'https://token.actions.githubusercontent.com' \
+            mcp-publisher.tar.gz
+          tar -xzf mcp-publisher.tar.gz mcp-publisher
+          ./mcp-publisher --help >/dev/null
+
+      - name: Authenticate with MCP Registry
+        run: ./mcp-publisher login github-oidc
+
+      - name: Validate server.json files
+        shell: bash
+        run: |
+          set -euo pipefail
+          for file in registry/laws-sg.server.json registry/mylaw-my.server.json registry/bruneilaws.server.json registry/srilaws.server.json; do
+            echo "Validating ${file}"
+            ./mcp-publisher validate "${file}"
+          done
+
+      - name: Publish servers to MCP Registry
+        shell: bash
+        run: |
+          status=0
+          for file in registry/laws-sg.server.json registry/mylaw-my.server.json registry/bruneilaws.server.json registry/srilaws.server.json; do
+            echo "Publishing ${file}"
+            if ./mcp-publisher publish "${file}"; then
+              echo "Published ${file}"
+            elif FILE="${file}" python3 -c 'import json,os,sys,urllib.parse,urllib.request; server=json.load(open(os.environ["FILE"])); query=urllib.parse.urlencode({"search": server["name"]}); data=json.load(urllib.request.urlopen("https://registry.modelcontextprotocol.io/v0.1/servers?" + query)); sys.exit(0 if any(entry.get("server", {}).get("name", "").lower() == server["name"].lower() and entry.get("server", {}).get("version") == server["version"] for entry in data.get("servers", [])) else 1)'; then
+              echo "::warning::${file} version already exists in the registry; skipping."
+            else
+              echo "::error::Failed to publish ${file}"
+              status=1
+            fi
+          done
+          exit "${status}"
