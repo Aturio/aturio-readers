@@ -1,0 +1,18 @@
+{
+  "$schema": "https://static.modelcontextprotocol.io/schemas/2025-12-11/server.schema.json",
+  "name": "io.github.aturio/laws-sg",
+  "title": "laws.sg — Singapore law",
+  "description": "Search Singapore statutes, resolve citations and read exact sections.",
+  "version": "0.1.6",
+  "websiteUrl": "https://laws.sg",
+  "repository": {
+    "url": "https://github.com/Aturio/aturio-readers",
+    "source": "github"
+  },
+  "remotes": [
+    {
+      "type": "streamable-http",
+      "url": "https://laws.sg/mcp"
+    }
+  ]
+}
