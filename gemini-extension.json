@@ -1,0 +1,20 @@
+{
+  "name": "aturio-readers",
+  "version": "0.1.8",
+  "description": "Search official legislation and court judgments across Singapore (laws.sg), Malaysia (mylaw.my), Brunei (bruneilaws.com), and Sri Lanka (srilaws.com) with verified citations and official source links.",
+  "mcpServers": {
+    "laws-sg": {
+      "httpUrl": "https://laws.sg/mcp"
+    },
+    "mylaw-my": {
+      "httpUrl": "https://mylaw.my/mcp"
+    },
+    "bruneilaws": {
+      "httpUrl": "https://bruneilaws.com/mcp"
+    },
+    "srilaws": {
+      "httpUrl": "https://srilaws.com/mcp"
+    }
+  },
+  "contextFileName": "GEMINI.md"
+}
